@@ -1,0 +1,42 @@
+﻿@using ServiceConnect.Api
+@model List<RequestResponse>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Basic Table</h4>
+        <p class="card-description"> Add class <code>.table</code>
+        </p>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Provide Name</th>
+                    <th>Service Name</th>
+                    <th>Customer Name</th>
+                    <th>Customer Email</th>
+                    <th>CreatedAt</th>
+                    <th>EndAtt</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach(var R in Model)
+                {
+                   
+                <tr>
+                              <td>@R.provideName</td>
+                              <td>@R.ServiceName</td>
+                              <td>@R.CustomerName</td>
+                                <td>@R.Email</td>
+                               <td>@R.CreatedDate</td>
+                               <td>@R.EndDate</td>
+                          <td>
+                                  <a asp-area="Admin" asp-controller="Requests" asp-action="Delete"
+                                  asp-route-id="@R.Id" class="btn btn-danger">Delete</a>
+                          </td>
+                        </tr>
+                }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>

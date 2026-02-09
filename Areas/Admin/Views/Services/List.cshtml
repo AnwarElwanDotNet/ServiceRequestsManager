@@ -1,0 +1,37 @@
+﻿@using ServiceConnect.Models
+@model List<TbServices>
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Basic Table</h4>
+        </p>
+       <a asp-area="Admin" asp-controller="Services" asp-action="AddAndEdit" class="btn btn-primary">New Service</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var s in @Model)
+                {
+                    
+                
+                <tr>
+
+                              <td>@s.Name</td>
+                          <td>@s.Description</td>
+                          <td>
+                                  <a asp-area="Admin" asp-controller="Services"
+                                      asp-action="AddAndEdit" asp-route-id="@s.Id" class="btn btn-success">Edit</a>
+                                <a asp-area="Admin" asp-controller="Services"
+                                    asp-action="Delete" asp-route-id="@s.Id" class="btn btn-danger">Delete</a>
+
+                          </td>
+                        </tr>
+                }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>

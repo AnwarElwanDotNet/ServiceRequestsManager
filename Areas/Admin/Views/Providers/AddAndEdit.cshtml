@@ -1,0 +1,56 @@
+﻿@using ServiceConnect.Models
+@model TbProvides
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">Default form</h4>
+        <p class="card-description"> Basic form layout </p>
+        <form class="forms-sample" method="post" asp-area="Admin" asp-controller="Providers"
+        asp-action="Save">
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <h3>Select Services</h3>
+                @foreach (var service in ViewBag.listServices)
+                {
+                        
+           <input type="checkbox" name="selectedServices" value="@service.Id" /> @service.Name <br />
+
+                }
+            </div>
+                      <div class="form-group">
+                        <label for="exampleInputUsername1">Provide Name</label>
+                        <input asp-for="Name" type="text" class="form-control"  placeholder="Please Enter a Provide Name">
+                    <span asp-validation-for="Name" class="text-danger"></span> 
+                    </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail1">Age</label>
+                        <input asp-for="Age" type="number" class="form-control"  placeholder="Please Enter a Provide Age">
+                      <span asp-validation-for="Age" class="text-danger"></span> 
+
+                    </div>
+                      <div class="form-group">
+                        <label for="exampleInputPassword1">Email</label>
+                        <input asp-for="Email" type="email" class="form-control"  placeholder="Please Enter a Provide Email">
+                     <span asp-validation-for="Email" class="text-danger"></span> 
+
+                    </div>
+                      <div class="form-group">
+                        <label for="exampleInputConfirmPassword1">Phone Number</label>
+                        <input asp-for="PhoneNumber" type="phone" class="form-control"  placeholder="Please Enter a Phone Number">
+                      <span asp-validation-for="PhoneNumber" class="text-danger"></span> 
+
+                    </div>
+                      <div class="form-group">
+                        <label for="exampleInputConfirmPassword1">Description</label>
+                      <textarea asp-for="Description"  class="form-control"  rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span> 
+                  
+                     <div class="form-group">
+                        <label for="exampleInputConfirmPassword1">Description</label>
+                      <input  type="number" name="Price" class="form-control"  placeholder="Please Enter a Price">
+                  </div>
+                      <button type="submit" class="btn btn-gradient-primary me-2">Submit</button>
+                      <button asp-area="Admin" asp-controller="Providers" asp-action="List" class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
